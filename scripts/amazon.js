@@ -63,7 +63,7 @@ document.querySelectorAll('.add-to-cart-button').forEach(button => {
     let matchingItem ;
 
     let selectorQuantity = document.querySelector(`.js-selector-quantity-${productId}`).value;
-    let quantitySelector = parseInt(selectorQuantity);
+    let quantity = parseInt(selectorQuantity);
 
     cart.forEach(item => {
       if (productId === item.productId) {
@@ -72,11 +72,11 @@ document.querySelectorAll('.add-to-cart-button').forEach(button => {
     });
 
     if (matchingItem) {
-      matchingItem.quantity += quantitySelector;
+      matchingItem.quantity += quantity;
     } else {
       cart.push({
-        productId: productId,
-        quantity: quantitySelector
+        productId,
+        quantity
       });
     }
 
