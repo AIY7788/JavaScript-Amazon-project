@@ -656,5 +656,45 @@ const products = [
       "apparel",
       "mens"
     ]
+  },
+  {
+    id: "ac2847e9-5323-403f-b7cf-57fde066a977",
+    image: "images/products/umbrella.jpg",
+    name: 'Black Umbrella',
+    rating: {
+      stars: 3.5,
+      count: 500
+    },
+    priceCents: 2099,
+    keywords: [
+      "umbrella"
+    ]
+  },
+  {
+    id: "ac3950e9-5323-403f-b7cf-57fde077a988",
+    image: "images/products/backpack.jpg",
+    name: 'backpack',
+    rating: {
+      stars: 4.5,
+      count: 323
+    },
+    priceCents: 5099,
+    keywords: [
+      "backpack"
+    ]
+  },
+  {
+    id: "cc3950e9-6333-403f-b7cf-57fde077a999",
+    image: "images/products/Nintendo-switch-2.jpg",
+    name: 'Nintendo Switch 2',
+    rating: {
+      stars: 5,
+      count: 9698
+    },
+    priceCents: 44999,
+    keywords: [
+      'nintendo',
+      'switch'
+    ]
   }
 ];
