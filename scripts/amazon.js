@@ -1,3 +1,5 @@
+import { cart } from '../data/cart.js';
+import { products } from '../data/products.js';
 
 let productHTML = '';
 products.forEach(product => {
@@ -56,7 +58,7 @@ products.forEach(product => {
 
 document.querySelector('.js-products-grid').innerHTML = productHTML;
 
-document.querySelectorAll('.add-to-cart-button').forEach(button => {
+document.querySelectorAll('.add-to-cart-button').forEach((button) => {
   let addedMessageTimeoutId;
   button.addEventListener('click', () => {
     const {productId} = button.dataset;
