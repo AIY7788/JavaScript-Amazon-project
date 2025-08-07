@@ -27,3 +27,13 @@ export function addToCart(productId) {
     });
   }
 }
+
+export function removeCartItem(productId) {
+  const newCart = [];
+  cart.forEach((cartItem) => {
+    if (cartItem.productId !== productId) {
+      newCart.push(cartItem);
+    }
+  });
+  console.log(newCart);
+}
