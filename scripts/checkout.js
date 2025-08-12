@@ -1,6 +1,10 @@
 import { cart, removeCartItem } from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
+import { updateCartQuantity } from './utils/update-quantity.js';
+
+document.querySelector('.js-checkout-header-item')
+  .innerHTML = `${updateCartQuantity()} items`;
 
 let productHTML = '';
 cart.forEach((cartItem) => {
@@ -101,6 +105,9 @@ document.querySelectorAll('.js-delete-link')
       const { productId } = link.dataset;
       
       removeCartItem(productId);
+
+      document.querySelector('.js-checkout-header-item')
+        .innerHTML = `${updateCartQuantity()} items`;
 
       const containProduct = document.querySelector(`
         .js-cart-item-container-${productId}
