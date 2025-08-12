@@ -15,6 +15,16 @@ function saveToLocalstorage() {
   localStorage.setItem('cart', JSON.stringify(cart));
 }
 
+export function updateCartQuantity() {
+  let cartQuantity = 0;
+
+  cart.forEach((item) => {
+    cartQuantity += item.quantity;
+  });
+
+  return cartQuantity;
+}
+
 export function addToCart(productId) {
   let matchingItem;
 

@@ -1,10 +1,14 @@
-import { addToCart } from '../data/cart.js';
+import { addToCart, updateCartQuantity } from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
-import { updateCartQuantity } from './utils/update-quantity.js';
 
-document.querySelector('.js-cart-quantity')
-  .innerHTML = updateCartQuantity();
+if (updateCartQuantity() === 0) {
+  document.querySelector('.js-cart-quantity')
+    .innerHTML = '';
+} else {
+  document.querySelector('.js-cart-quantity')
+    .innerHTML = updateCartQuantity();
+}
 
 let productHTML = '';
 products.forEach(product => {
@@ -71,8 +75,7 @@ document.querySelectorAll('.add-to-cart-button').forEach((button) => {
     addToCart(productId);
 
     document.querySelector('.js-cart-quantity')
-      .innerHTML = updateCartQuantity();
-    
+    .innerHTML = updateCartQuantity();
 
     let addedMessage = document.querySelector(`.js-added-${productId}`);
 
