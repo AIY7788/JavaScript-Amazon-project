@@ -165,9 +165,7 @@ function saveQuantityReuse(each) {
 
 document.querySelectorAll('.js-save-link')
   .forEach((link) => {
-    link.addEventListener('click', () => {
-      saveQuantityReuse(link);
-    });
+    link.addEventListener('click', () => saveQuantityReuse(link));
   });
 
 document.querySelectorAll(`.quantity-input`)
