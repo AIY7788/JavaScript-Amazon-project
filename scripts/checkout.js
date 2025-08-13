@@ -40,11 +40,12 @@ cart.forEach((cartItem) => {
             <span class="update-quantity-link link-primary js-update-link" data-product-id="${matchingItem.id}">
               Update
             </span>
-            <input class= "quantity-input js-quantity-input-${matchingItem.id}">
+            <input class= "quantity-input js-quantity-input-${matchingItem.id}" data-product-id="${matchingItem.id}">
             <span class="save-quantity-link link-primary js-save-link" data-product-id="${matchingItem.id}">Save</span>
             <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingItem.id}">
               Delete
             </span>
+            <p class="error-quantity-input-${matchingItem.id}"></p>
           </div>
         </div>
 
@@ -132,25 +133,48 @@ document.querySelectorAll('.js-update-link')
     });
   });
 
+function saveQuantityReuse(each) {
+  const { productId } = each.dataset;
+  let quantityInput = document.querySelector(`.js-quantity-input-${productId}`).value;
+
+  let quantity = Number(quantityInput);
+
+  if (quantity >= 1 && quantity <= 100) {
+    updateQuantity(productId, quantity);
+
+    document.querySelector(`.js-save-quantity-${productId}`)
+      .innerHTML = quantity;
+
+    document.querySelector(`.error-quantity-input-${productId}`)
+      .innerHTML = '';
+  } else {
+    document.querySelector(`.error-quantity-input-${productId}`)
+      .innerHTML = 'Invalid quantity please input the number 1 to 100';
+  }
+
+
+  document.querySelector('.js-checkout-header-item')
+    .innerHTML = `${updateCartQuantity()} items`;
+
+
+
+  const containProduct = document.querySelector(`.js-cart-item-container-${productId}`);
+
+  containProduct.classList.remove('is-editing-quantity');
+}
+
 document.querySelectorAll('.js-save-link')
   .forEach((link) => {
     link.addEventListener('click', () => {
-      const { productId } = link.dataset;
-      let quantityInput = document.querySelector(`.js-quantity-input-${productId}`).value;
+      saveQuantityReuse(link);
+    });
+  });
 
-      let quantity = Number(quantityInput);
-
-      updateQuantity(productId, quantity);
-
-      document.querySelector('.js-checkout-header-item')
-        .innerHTML = `${updateCartQuantity()} items`;
-      
-      document.querySelector(`.js-save-quantity-${productId}`)
-        .innerHTML = quantity;
-
-      const containProduct = document.querySelector(`.js-cart-item-container-${productId}`);
-
-      containProduct.classList.remove('is-editing-quantity');
-
+document.querySelectorAll(`.quantity-input`)
+  .forEach((input) => {
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        saveQuantityReuse(input);
+      }
     });
   });

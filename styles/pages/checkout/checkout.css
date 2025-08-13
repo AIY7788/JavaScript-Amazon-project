@@ -167,6 +167,11 @@
   display: initial;
 }
 
+p {
+  color: red;
+  margin-top: 3px ;
+}
+
 .delivery-option-input {
   margin-left: 0px;
   cursor: pointer;
