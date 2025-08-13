@@ -35,7 +35,7 @@ cart.forEach((cartItem) => {
           </div>
           <div class="product-quantity">
             <span>
-              Quantity: <span class="quantity-label js-save-quantity-${matchingItem.id}">${cartItem.quantity}</span>
+              Quantity: <span class="quantity-label js-quantity-label-${matchingItem.id}">${cartItem.quantity}</span>
             </span>
             <span class="update-quantity-link link-primary js-update-link" data-product-id="${matchingItem.id}">
               Update
@@ -142,7 +142,7 @@ function saveQuantityReuse(each) {
   if (quantity >= 1 && quantity <= 100) {
     updateQuantity(productId, quantity);
 
-    document.querySelector(`.js-save-quantity-${productId}`)
+    document.querySelector(`.js-quantity-label-${productId}`)
       .innerHTML = quantity;
 
     document.querySelector(`.error-quantity-input-${productId}`)
