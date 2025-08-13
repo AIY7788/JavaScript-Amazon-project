@@ -111,9 +111,7 @@ document.querySelectorAll('.js-delete-link')
       document.querySelector('.js-checkout-header-item')
         .innerHTML = `${updateCartQuantity()} items`;
 
-      const containProduct = document.querySelector(`
-        .js-cart-item-container-${productId}
-      `);
+      const containProduct = document.querySelector(`.js-cart-item-container-${productId}`);
 
       containProduct.remove();
     });
@@ -135,16 +133,18 @@ document.querySelectorAll('.js-update-link')
 
 function saveQuantityReuse(each) {
   const { productId } = each.dataset;
-  let quantityInput = document.querySelector(`.js-quantity-input-${productId}`).value;
+  let quantityInput = document.querySelector(`.js-quantity-input-${productId}`);
 
-  let quantity = Number(quantityInput);
+  let quantity = Number(quantityInput.value);
 
   if (quantity >= 1 && quantity <= 100) {
     updateQuantity(productId, quantity);
 
     document.querySelector(`.js-quantity-label-${productId}`)
       .innerHTML = quantity;
-
+    
+    quantityInput.value = '';
+    
     document.querySelector(`.error-quantity-input-${productId}`)
       .innerHTML = '';
   } else {
