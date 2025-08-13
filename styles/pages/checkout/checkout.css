@@ -146,6 +146,27 @@
   cursor: pointer;
 }
 
+.quantity-input {
+  display: none;
+  width: 30px;
+}
+
+.save-quantity-link {
+  display: none;
+}
+
+.is-editing-quantity .quantity-input {
+  display: initial;
+}
+
+.is-editing-quantity .quantity-label, .is-editing-quantity .js-update-link {
+  display: none;
+}
+
+.is-editing-quantity .save-quantity-link {
+  display: initial;
+}
+
 .delivery-option-input {
   margin-left: 0px;
   cursor: pointer;

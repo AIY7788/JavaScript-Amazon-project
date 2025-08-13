@@ -61,3 +61,15 @@ export function removeCartItem(productId) {
 
   saveToLocalstorage();
 }
+
+export function updateQuantity(productId, newQuantity) {
+  let matchingItem;
+  cart.forEach((item) => {
+    if (item.productId === productId) {
+      matchingItem = item;
+    }
+  });
+  matchingItem.quantity = newQuantity;
+
+  saveToLocalstorage();
+}
