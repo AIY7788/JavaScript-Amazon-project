@@ -3,6 +3,7 @@ import { getProduct } from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOptions.js';
+import { renderPaymentSummary } from './paymentSummary.js';
 
 export function renderOrderSummary() {
   document.querySelector('.js-checkout-header-item')
@@ -111,6 +112,8 @@ export function renderOrderSummary() {
         const containProduct = document.querySelector(`.js-cart-item-container-${productId}`);
 
         containProduct.remove();
+
+        renderPaymentSummary();
       });
     });
 
@@ -170,6 +173,7 @@ export function renderOrderSummary() {
       input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           saveQuantityReuse(input);
+          renderPaymentSummary();
         }
       });
     });
@@ -180,6 +184,7 @@ export function renderOrderSummary() {
         const { productId, deliveryOptionId } = option.dataset;
         updateDelivery(productId, deliveryOptionId);
         renderOrderSummary();
+        renderPaymentSummary();
       });
 
     });
