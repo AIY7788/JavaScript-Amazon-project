@@ -4,10 +4,10 @@ import { formatCurrency } from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOptions.js';
 import { renderPaymentSummary } from './paymentSummary.js';
+import { renderCheckoutHeader } from './checkoutHeader.js';
 
 export function renderOrderSummary() {
-  document.querySelector('.js-checkout-header-item')
-    .innerHTML = `${updateCartQuantity()} items`;
+  renderCheckoutHeader();
 
   let productHTML = '';
   cart.forEach((cartItem) => {
@@ -106,12 +106,7 @@ export function renderOrderSummary() {
 
         removeCartItem(productId);
 
-        document.querySelector('.js-checkout-header-item')
-          .innerHTML = `${updateCartQuantity()} items`;
-
-        const containProduct = document.querySelector(`.js-cart-item-container-${productId}`);
-
-        containProduct.remove();
+        renderOrderSummary();
 
         renderPaymentSummary();
       });
@@ -152,11 +147,7 @@ export function renderOrderSummary() {
         .innerHTML = 'Invalid quantity please input the number 1 to 100';
     }
 
-
-    document.querySelector('.js-checkout-header-item')
-      .innerHTML = `${updateCartQuantity()} items`;
-
-
+    renderCheckoutHeader();
 
     const containProduct = document.querySelector(`.js-cart-item-container-${productId}`);
 
@@ -165,7 +156,10 @@ export function renderOrderSummary() {
 
   document.querySelectorAll('.js-save-link')
     .forEach((link) => {
-      link.addEventListener('click', () => saveQuantityReuse(link));
+      link.addEventListener('click', () => {
+        saveQuantityReuse(link)
+        renderPaymentSummary();
+      });
     });
 
   document.querySelectorAll(`.quantity-input`)
