@@ -145,6 +145,7 @@ export function renderOrderSummary() {
     }
 
     renderCheckoutHeader();
+    renderPaymentSummary();
 
     const containProduct = document.querySelector(`.js-cart-item-container-${productId}`);
 
@@ -154,8 +155,7 @@ export function renderOrderSummary() {
   document.querySelectorAll('.js-save-link')
     .forEach((link) => {
       link.addEventListener('click', () => {
-        saveQuantityReuse(link)
-        renderPaymentSummary();
+        saveQuantityReuse(link);
       });
     });
 
@@ -164,7 +164,6 @@ export function renderOrderSummary() {
       input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           saveQuantityReuse(input);
-          renderPaymentSummary();
         }
       });
     });
