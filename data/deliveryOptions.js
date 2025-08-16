@@ -1,3 +1,6 @@
+import isSatSun from '../scripts/utils/is-weekend.js';
+import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
+
 export const deliveryOptions = [{
   id: '1',
   deliveryDays: 7,
@@ -22,4 +25,24 @@ export function getDeliveryOption(deliveryOptionId) {
   });
 
   return deliveryOption;
+}
+
+export function calculateDeliveryDate(deliveryOption) {
+  let remainingDays = deliveryOption.deliveryDays;
+  let deliveryDate = dayjs();
+
+  while (remainingDays > 0) {
+    deliveryDate = deliveryDate.add(1, 'day');
+
+    if (!isSatSun(deliveryDate)) {
+      remainingDays--;
+      // This is a shortcut for:
+      // remainingDays = remainingDays - 1;
+    }
+  }
+
+  const dateString = deliveryDate.format(
+    'dddd, MMMM D'
+  );
+  return dateString;
 }

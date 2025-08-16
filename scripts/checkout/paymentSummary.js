@@ -21,9 +21,6 @@ export function renderPaymentSummary() {
   const orderTotalCent = totalBeforeTexCent + texCent;
 
   const cartQuantity = updateCartQuantity();
-
-  console.log(productPriceCent);
-  console.log(formatCurrency(productPriceCent));
   
   const paymentSummaryHTML = `
     <div class="payment-summary-title">
