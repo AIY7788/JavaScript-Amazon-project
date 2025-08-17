@@ -1,15 +1,12 @@
 import { cart, removeCartItem, updateQuantity, updateDelivery } from '../../data/cart.js';
 import { getProduct } from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
-import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOptions.js';
 import { renderPaymentSummary } from './paymentSummary.js';
 import { renderCheckoutHeader } from './checkoutHeader.js';
 import { calculateDeliveryDate } from '../../data/deliveryOptions.js';
 
 export function renderOrderSummary() {
-  renderCheckoutHeader();
-
   let productHTML = '';
   cart.forEach((cartItem) => {
     const productId = cartItem.productId
@@ -22,7 +19,10 @@ export function renderOrderSummary() {
 
     const dateString = calculateDeliveryDate(deliveryOption);
 
-    productHTML += `<div class="cart-item-container js-cart-item-container-${matchingItem.id}">
+    productHTML += `
+    <div class="cart-item-container 
+      js-test-cart-item-container
+      js-cart-item-container-${matchingItem.id}">
       <div class="delivery-date">
         Delivery date: ${dateString}
       </div>
@@ -38,7 +38,8 @@ export function renderOrderSummary() {
           <div class="product-price">
             $${formatCurrency(matchingItem.priceCents)}
           </div>
-          <div class="product-quantity">
+          <div class="product-quantity
+            js-test-product-quantity-${matchingItem.id}">
             <span>
               Quantity: <span class="quantity-label js-quantity-label-${matchingItem.id}">${cartItem.quantity}</span>
             </span>
@@ -47,7 +48,8 @@ export function renderOrderSummary() {
             </span>
             <input class= "quantity-input js-quantity-input-${matchingItem.id}" data-product-id="${matchingItem.id}">
             <span class="save-quantity-link link-primary js-save-link" data-product-id="${matchingItem.id}">Save</span>
-            <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingItem.id}">
+            <span class="delete-quantity-link link-primary js-delete-link
+            js-test-delete-link-${matchingItem.id}" data-product-id="${matchingItem.id}">
               Delete
             </span>
             <p class="error-quantity-input-${matchingItem.id}"></p>
