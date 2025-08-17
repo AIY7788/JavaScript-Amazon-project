@@ -1,17 +1,22 @@
-export let cart = JSON.parse(localStorage.getItem('cart'));
-  
-if (!cart) {
-  cart = [{
-    productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
-    quantity: 2,
-    deliveryOptionId:'1'
-  }, {
-    productId: '15b6fc6f-327a-4ec4-896f-486349e85a3d',
-    quantity: 1,
-    deliveryOptionId:'2'
-  }];
-}  
+export let cart;  
 
+loadFromLocalStorage();
+
+export function loadFromLocalStorage() {
+  cart = JSON.parse(localStorage.getItem('cart'));
+
+  if (!cart) {
+    cart = [{
+      productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
+      quantity: 2,
+      deliveryOptionId: '1'
+    }, {
+      productId: '15b6fc6f-327a-4ec4-896f-486349e85a3d',
+      quantity: 1,
+      deliveryOptionId: '2'
+    }];
+  }
+}
 
 function saveToLocalstorage() {
   localStorage.setItem('cart', JSON.stringify(cart));
@@ -30,8 +35,8 @@ export function updateCartQuantity() {
 export function addToCart(productId) {
   let matchingItem;
 
-  let selectorQuantity = document.querySelector(`.js-selector-quantity-${productId}`).value;
-  let quantity = parseInt(selectorQuantity);
+  let selectorQuantity = document.querySelector(`.js-selector-quantity-${productId}`);
+  let quantity = selectorQuantity ? Number(selectorQuantity.value) : 1;
 
   cart.forEach(item => {
     if (productId === item.productId) {
