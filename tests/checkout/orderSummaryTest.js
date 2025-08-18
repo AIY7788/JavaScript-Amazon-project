@@ -28,6 +28,10 @@ describe('test suite: renderOrderSummary', () => {
     renderOrderSummary();
   })
 
+  afterEach(() => {
+    document.querySelector('.js-test-container').innerHTML = ``;
+  })
+
   it('displays the cart', () => {
     expect(
       document.querySelectorAll('.js-test-cart-item-container').length
@@ -39,8 +43,6 @@ describe('test suite: renderOrderSummary', () => {
     expect(
       document.querySelector(`.js-test-product-quantity-${product2}`).innerText
     ).toContain('Quantity: 1')
-
-    document.querySelector('.js-test-container').innerHTML = ``;
   })
 
   it('removes a product', () => {
@@ -56,7 +58,25 @@ describe('test suite: renderOrderSummary', () => {
     ).not.toEqual(null)
     expect(cart.length).toEqual(1)
     expect(cart[0].productId).toEqual(product2)
+  })
 
-    document.querySelector('.js-test-container').innerHTML = ``;
+  it('displays the product name', () => {
+    expect(
+      document.querySelector(`.js-test-product-name-${product1}`).innerText
+    ).toContain('Black and Gray Athletic Cotton Socks - 6 Pairs')
+
+    expect(
+      document.querySelector(`.js-test-product-name-${product2}`).innerText
+    ).toContain('Intermediate Size Basketball')
+  })
+
+  it('displays the product prices', () => {
+    expect(
+      document.querySelector(`.js-test-product-price-${product1}`).innerText
+    ).toContain('$10.90')
+
+    expect(
+      document.querySelector(`.js-test-product-price-${product2}`).innerText
+    ).toContain('$20.95')
   })
 })

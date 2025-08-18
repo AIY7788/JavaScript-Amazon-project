@@ -32,10 +32,10 @@ export function renderOrderSummary() {
           src="${matchingItem.image}">
 
         <div class="cart-item-details">
-          <div class="product-name">
+          <div class="product-name js-test-product-name-${matchingItem.id}">
             ${matchingItem.name}
           </div>
-          <div class="product-price">
+          <div class="product-price js-test-product-price-${matchingItem.id}">
             $${formatCurrency(matchingItem.priceCents)}
           </div>
           <div class="product-quantity
