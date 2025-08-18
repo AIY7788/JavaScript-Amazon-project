@@ -80,4 +80,21 @@ describe('test suite: renderOrderSummary', () => {
       document.querySelector(`.js-test-product-price-${product2}`).innerText
     ).toContain('$20.95')
   })
+
+  it('updating the delivery options', () => {
+    document.querySelector(`.js-test-delivery-option-${product1}-3`).click();
+    expect(
+      document.querySelector(`.js-test-delivery-option-input-${product1}-3`).checked
+    ).toEqual(true)
+    expect(cart.length).toEqual(2)
+    expect(cart[0].productId).toEqual(product1)
+    expect(cart[0].deliveryOptionId).toEqual('3')
+
+    expect(
+      document.querySelector('.js-test-payment-summary-shipping').innerText
+    ).toEqual('$14.98');
+    expect(
+      document.querySelector('.js-test-payment-summary-total').innerText
+    ).toEqual('$63.50');
+  })
 })

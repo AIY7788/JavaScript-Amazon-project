@@ -29,17 +29,23 @@ export function renderPaymentSummary() {
 
     <div class="payment-summary-row">
       <div>Items (${cartQuantity}):</div>
-      <div class="payment-summary-money">$${formatCurrency(productPriceCent)}</div>
+      <div class="payment-summary-money js-test-payment-summary-prices">
+        $${formatCurrency(productPriceCent)}
+      </div>
     </div>
 
     <div class="payment-summary-row">
       <div>Shipping &amp; handling:</div>
-      <div class="payment-summary-money">$${formatCurrency(shippingPriceCent)}</div>
+      <div class="payment-summary-money js-test-payment-summary-shipping">
+        $${formatCurrency(shippingPriceCent)}
+      </div>
     </div>
 
     <div class="payment-summary-row subtotal-row">
       <div>Total before tax:</div>
-      <div class="payment-summary-money">$${formatCurrency(totalBeforeTexCent)}</div>
+      <div class="payment-summary-money">
+        $${formatCurrency(totalBeforeTexCent)}
+      </div>
     </div>
 
     <div class="payment-summary-row">
@@ -49,7 +55,9 @@ export function renderPaymentSummary() {
 
     <div class="payment-summary-row total-row">
       <div>Order total:</div>
-      <div class="payment-summary-money">$${formatCurrency(orderTotalCent)}</div>
+      <div class="payment-summary-money js-test-payment-summary-total">
+        $${formatCurrency(orderTotalCent)}
+      </div>
     </div>
 
     <button class="place-order-button button-primary js-place-order-button">

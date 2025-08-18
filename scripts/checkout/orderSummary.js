@@ -76,10 +76,10 @@ export function renderOrderSummary() {
       const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
 
       html += `
-    <div class="delivery-option js-delivery-options" data-product-id="${matchingItem.id}" data-delivery-option-id="${deliveryOption.id}">
+    <div class="delivery-option js-delivery-options js-test-delivery-option-${matchingItem.id}-${deliveryOption.id}" data-product-id="${matchingItem.id}" data-delivery-option-id="${deliveryOption.id}">
       <input type="radio"
         ${isChecked ? 'checked' : ''}
-        class="delivery-option-input"
+        class="delivery-option-input js-test-delivery-option-input-${matchingItem.id}-${deliveryOption.id}"
         name="delivery-option-${matchingItem.id}">
       <div>
         <div class="delivery-option-date">
