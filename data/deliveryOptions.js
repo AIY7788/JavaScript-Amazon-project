@@ -27,6 +27,18 @@ export function getDeliveryOption(deliveryOptionId) {
   return deliveryOption;
 }
 
+export function invalidDeliveryOptionId(deliveryOptionId) {
+  let isValid = false;
+
+  deliveryOptions.forEach((option) => {
+    if (option.id === deliveryOptionId) {
+      isValid = true;
+    }
+  });
+
+  return !isValid;
+}
+
 export function calculateDeliveryDate(deliveryOption) {
   let remainingDays = deliveryOption.deliveryDays;
   let deliveryDate = dayjs();

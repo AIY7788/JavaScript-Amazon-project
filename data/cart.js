@@ -1,3 +1,5 @@
+import {invalidDeliveryOptionId} from './deliveryOptions.js';
+
 export let cart;  
 
 loadFromLocalStorage();
@@ -91,6 +93,10 @@ export function updateDelivery(productId , deliveryOptionId) {
   });
 
   if (!matchingItem) {
+    return;
+  }
+
+  if (invalidDeliveryOptionId(deliveryOptionId)) {
     return;
   }
 
