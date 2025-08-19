@@ -1,7 +1,15 @@
-import { cart, removeCartItem, updateQuantity, updateDelivery } from '../../data/cart.js';
+import {
+  cart,
+  removeCartItem,
+  updateQuantity,
+  updateDelivery
+} from '../../data/cart.js';
 import { getProduct } from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
-import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOptions.js';
+import {
+  deliveryOptions,
+  getDeliveryOption
+} from '../../data/deliveryOptions.js';
 import { renderPaymentSummary } from './paymentSummary.js';
 import { renderCheckoutHeader } from './checkoutHeader.js';
 import { calculateDeliveryDate } from '../../data/deliveryOptions.js';
@@ -125,8 +133,8 @@ export function renderOrderSummary() {
       });
     });
 
-  function saveQuantityReuse(each) {
-    const { productId } = each.dataset;
+  function saveQuantityReuse(eachElement) {
+    const { productId } = eachElement.dataset;
     let quantityInput = document.querySelector(`.js-quantity-input-${productId}`);
 
     let quantity = Number(quantityInput.value);
