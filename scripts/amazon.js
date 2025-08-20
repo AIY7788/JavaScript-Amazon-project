@@ -1,13 +1,12 @@
-import { addToCart, updateCartQuantity } from '../data/cart.js';
+import { addToCart, updateCartQuantityAll } from '../data/cart.js';
 import { products } from '../data/products.js';
-import { formatCurrency } from './utils/money.js';
 
-if (updateCartQuantity() === 0) {
+if (updateCartQuantityAll() === 0) {
   document.querySelector('.js-cart-quantity')
     .innerHTML = '';
 } else {
   document.querySelector('.js-cart-quantity')
-    .innerHTML = updateCartQuantity();
+    .innerHTML = updateCartQuantityAll();
 }
 
 let productHTML = '';
@@ -25,14 +24,14 @@ products.forEach(product => {
 
       <div class="product-rating-container">
         <img class="product-rating-stars"
-          src="images/ratings/rating-${product.rating.stars * 10}.png">
+          src="${product.getStars()}">
         <div class="product-rating-count link-primary">
           ${product.rating.count}
         </div>
       </div>
 
       <div class="product-price">
-        $${formatCurrency(product.priceCents)}
+        ${product.getPrice()}
       </div>
 
       <div class="product-quantity-container">
@@ -75,7 +74,7 @@ document.querySelectorAll('.add-to-cart-button').forEach((button) => {
     addToCart(productId);
 
     document.querySelector('.js-cart-quantity')
-    .innerHTML = updateCartQuantity();
+    .innerHTML = updateCartQuantityAll();
 
     let addedMessage = document.querySelector(`.js-added-${productId}`);
 
