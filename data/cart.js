@@ -24,7 +24,7 @@ function saveToLocalstorage() {
   localStorage.setItem('cart', JSON.stringify(cart));
 }
 
-export function updateCartQuantity() {
+export function updateCartQuantityAll() {
   let cartQuantity = 0;
 
   cart.forEach((item) => {
