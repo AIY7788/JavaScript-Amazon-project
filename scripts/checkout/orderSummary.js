@@ -1,9 +1,4 @@
-import {
-  cart,
-  removeCartItem,
-  updateQuantity,
-  updateDelivery
-} from '../../data/cart.js';
+import { cart } from '../../data/cart-class.js';
 import { getProduct } from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 import {
@@ -16,7 +11,7 @@ import { calculateDeliveryDate } from '../../data/deliveryOptions.js';
 
 export function renderOrderSummary() {
   let productHTML = '';
-  cart.forEach((cartItem) => {
+  cart.cartItems.forEach((cartItem) => {
     const productId = cartItem.productId
 
     const matchingItem = getProduct(productId);
@@ -111,10 +106,10 @@ export function renderOrderSummary() {
       link.addEventListener('click', () => {
         const { productId } = link.dataset;
 
-        removeCartItem(productId);
+        cart.removeCartItem(productId);
 
         renderOrderSummary();
-
+        renderCheckoutHeader();
         renderPaymentSummary();
       });
     });
@@ -140,7 +135,7 @@ export function renderOrderSummary() {
     let quantity = Number(quantityInput.value);
 
     if (quantity >= 1 && quantity <= 100) {
-      updateQuantity(productId, quantity);
+      cart.updateQuantity(productId, quantity);
 
       document.querySelector(`.js-quantity-label-${productId}`)
         .innerHTML = quantity;
@@ -182,7 +177,7 @@ export function renderOrderSummary() {
     .forEach((option) => {
       option.addEventListener('click', () => {
         const { productId, deliveryOptionId } = option.dataset;
-        updateDelivery(productId, deliveryOptionId);
+        cart.updateDelivery(productId, deliveryOptionId);
         renderOrderSummary();
         renderPaymentSummary();
       });

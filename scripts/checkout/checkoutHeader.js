@@ -1,4 +1,5 @@
-import { updateCartQuantityAll } from '../../data/cart.js';
+import { cart } from '../../data/cart-class.js';
+
 
 export function renderCheckoutHeader() {
   document.querySelector('.js-checkout-header')
@@ -12,7 +13,7 @@ export function renderCheckoutHeader() {
 
         <div class="checkout-header-middle-section ">
           Checkout (<a class="return-to-home-link"
-            href="amazon.html">${updateCartQuantityAll()} items</a>)
+            href="amazon.html">${cart.updateCartQuantityAll()} items</a>)
         </div>
 
         <div class="checkout-header-right-section">

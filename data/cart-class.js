@@ -6,10 +6,10 @@ class Cart {
 
   constructor(localStorageKey) {
     this.#localStorageKey = localStorageKey;
-    this.#loadFromLocalStorage();
+    this.loadFromLocalStorage();
   }  
 
-  #loadFromLocalStorage() {
+  loadFromLocalStorage() {
     this.cartItems = JSON.parse(localStorage.getItem(this.#localStorageKey));
 
     if (!this.cartItems) {
@@ -29,7 +29,7 @@ class Cart {
     localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItems));
   }
 
-  updateCartQuantity() {
+  updateCartQuantityAll() {
     let cartQuantity = 0;
 
     this.cartItems.forEach((item) => {
@@ -112,10 +112,5 @@ class Cart {
   
 }
 
-const cart = new Cart('cart-oop');
+export const cart = new Cart('cart-oop');
 const businessCart = new Cart('business-oop');
-
-cart.addToCart('54e0eccd-8f36-462b-b68a-8182611d9add');
-
-console.log(cart);
-console.log(businessCart);

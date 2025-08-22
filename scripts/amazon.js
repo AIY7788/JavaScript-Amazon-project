@@ -1,12 +1,12 @@
-import { addToCart, updateCartQuantityAll } from '../data/cart.js';
+import { cart } from '../data/cart-class.js';
 import { products } from '../data/products.js';
 
-if (updateCartQuantityAll() === 0) {
+if (cart.updateCartQuantityAll() === 0) {
   document.querySelector('.js-cart-quantity')
     .innerHTML = '';
 } else {
   document.querySelector('.js-cart-quantity')
-    .innerHTML = updateCartQuantityAll();
+    .innerHTML = cart.updateCartQuantityAll();
 }
 
 let productHTML = '';
@@ -73,10 +73,10 @@ document.querySelectorAll('.add-to-cart-button').forEach((button) => {
   button.addEventListener('click', () => {
     const { productId } = button.dataset;
     
-    addToCart(productId);
+    cart.addToCart(productId);
 
     document.querySelector('.js-cart-quantity')
-    .innerHTML = updateCartQuantityAll();
+    .innerHTML = cart.updateCartQuantityAll();
 
     let addedMessage = document.querySelector(`.js-added-${productId}`);
 

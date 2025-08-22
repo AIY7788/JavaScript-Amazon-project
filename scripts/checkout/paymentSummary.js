@@ -1,13 +1,12 @@
-import { cart } from '../../data/cart.js';
+import { cart } from '../../data/cart-class.js';
 import { getProduct } from '../../data/products.js';
 import { getDeliveryOption } from '../../data/deliveryOptions.js';
 import { formatCurrency } from '../utils/money.js';
-import { updateCartQuantityAll } from '../../data/cart.js';
 
 export function renderPaymentSummary() {
   let productPriceCent = 0;
   let shippingPriceCent = 0;
-  cart.forEach(item => {
+  cart.cartItems.forEach(item => {
     const product = getProduct(item.productId)
     productPriceCent += product.priceCents * item.quantity;
 
@@ -20,7 +19,7 @@ export function renderPaymentSummary() {
   const texCent = totalBeforeTexCent * 0.1;
   const orderTotalCent = totalBeforeTexCent + texCent;
 
-  const cartQuantity = updateCartQuantityAll();
+  const cartQuantity = cart.updateCartQuantityAll();
   
   const paymentSummaryHTML = `
     <div class="payment-summary-title">
