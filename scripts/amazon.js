@@ -1,96 +1,100 @@
 import { cart } from '../data/cart-class.js';
-import { products } from '../data/products.js';
+import { products, loadProducts } from '../data/products.js';
 
-if (cart.updateCartQuantityAll() === 0) {
-  document.querySelector('.js-cart-quantity')
-    .innerHTML = '';
-} else {
-  document.querySelector('.js-cart-quantity')
-    .innerHTML = cart.updateCartQuantityAll();
-}
+loadProducts(renderProductsGrid)
 
-let productHTML = '';
-products.forEach(product => {
-  productHTML += `
-    <div class="product-container">
-      <div class="product-image-container">
-        <img class="product-image"
-          src="${product.image}">
-      </div>
-
-      <div class="product-name limit-text-to-2-lines">
-        ${product.name}
-      </div>
-
-      <div class="product-rating-container">
-        <img class="product-rating-stars"
-          src="${product.getStars()}">
-        <div class="product-rating-count link-primary">
-          ${product.rating.count}
-        </div>
-      </div>
-
-      <div class="product-price">
-        ${product.getPrice()}
-      </div>
-
-      <div class="product-quantity-container">
-        <select class="js-selector-quantity-${product.id}">
-          <option selected value="1">1</option>
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5">5</option>
-          <option value="6">6</option>
-          <option value="7">7</option>
-          <option value="8">8</option>
-          <option value="9">9</option>
-          <option value="10">10</option>
-        </select>
-      </div>
-
-      ${product.extraInfoHTML()}
-
-      <div class="product-spacer"></div>
-
-      <div class="added-to-cart js-added-${product.id}">
-        <img src="images/icons/checkmark.png">
-        Added
-      </div>
-
-      <button class="add-to-cart-button button-primary"
-      data-product-id="${product.id}">
-        Add to Cart
-      </button>
-    </div>
-  `;
-});
-
-document.querySelector('.js-products-grid').innerHTML = productHTML;
-
-document.querySelectorAll('.add-to-cart-button').forEach((button) => {
-  let addedMessageTimeoutId;
-  button.addEventListener('click', () => {
-    const { productId } = button.dataset;
-    
-    cart.addToCart(productId);
-
+function renderProductsGrid() {
+  if (cart.updateCartQuantityAll() === 0) {
     document.querySelector('.js-cart-quantity')
-    .innerHTML = cart.updateCartQuantityAll();
+      .innerHTML = '';
+  } else {
+    document.querySelector('.js-cart-quantity')
+      .innerHTML = cart.updateCartQuantityAll();
+  }
 
-    let addedMessage = document.querySelector(`.js-added-${productId}`);
+  let productHTML = '';
+  products.forEach(product => {
+    productHTML += `
+      <div class="product-container">
+        <div class="product-image-container">
+          <img class="product-image"
+            src="${product.image}">
+        </div>
 
-    addedMessage.classList.add('added-to-cart-visible');
+        <div class="product-name limit-text-to-2-lines">
+          ${product.name}
+        </div>
+
+        <div class="product-rating-container">
+          <img class="product-rating-stars"
+            src="${product.getStars()}">
+          <div class="product-rating-count link-primary">
+            ${product.rating.count}
+          </div>
+        </div>
+
+        <div class="product-price">
+          ${product.getPrice()}
+        </div>
+
+        <div class="product-quantity-container">
+          <select class="js-selector-quantity-${product.id}">
+            <option selected value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+
+        ${product.extraInfoHTML()}
+
+        <div class="product-spacer"></div>
+
+        <div class="added-to-cart js-added-${product.id}">
+          <img src="images/icons/checkmark.png">
+          Added
+        </div>
+
+        <button class="add-to-cart-button button-primary"
+        data-product-id="${product.id}">
+          Add to Cart
+        </button>
+      </div>
+    `;
+  });
+
+  document.querySelector('.js-products-grid').innerHTML = productHTML;
+
+  document.querySelectorAll('.add-to-cart-button').forEach((button) => {
+    let addedMessageTimeoutId;
+    button.addEventListener('click', () => {
+      const { productId } = button.dataset;
+      
+      cart.addToCart(productId);
+
+      document.querySelector('.js-cart-quantity')
+      .innerHTML = cart.updateCartQuantityAll();
+
+      let addedMessage = document.querySelector(`.js-added-${productId}`);
+
+      addedMessage.classList.add('added-to-cart-visible');
+      
+      if(addedMessageTimeoutId){
+        clearTimeout(addedMessageTimeoutId);
+      }
+
+      let timeoutId = setTimeout(() => {
+        addedMessage.classList.remove('added-to-cart-visible');  
+      }, 2000);
+
+      addedMessageTimeoutId = timeoutId;
+    })
     
-    if(addedMessageTimeoutId){
-      clearTimeout(addedMessageTimeoutId);
-    }
-
-    let timeoutId = setTimeout(() => {
-      addedMessage.classList.remove('added-to-cart-visible');  
-    }, 2000);
-
-    addedMessageTimeoutId = timeoutId;
-  })
-  
-});
+  });
+}
