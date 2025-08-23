@@ -2,6 +2,7 @@ import { cart } from '../../data/cart-class.js';
 import { getProduct } from '../../data/products.js';
 import { getDeliveryOption } from '../../data/deliveryOptions.js';
 import { formatCurrency } from '../utils/money.js';
+import { addOrder } from '../../data/orders.js';
 
 export function renderPaymentSummary() {
   let productPriceCent = 0;
@@ -68,7 +69,21 @@ export function renderPaymentSummary() {
     .innerHTML = paymentSummaryHTML;
   
   document.querySelector('.js-place-order-button')
-    .addEventListener('click',() => {
-      renderPaymentSummary();
+    .addEventListener('click',async () => {
+      const response = await fetch('https://supersimplebackend.dev/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          cart: cart.cartItems
+        })
+      })
+
+      const orders = await response.json();
+      
+      addOrder(orders);
+
+      window.location.href = 'orders.html';
     });
 }
