@@ -88,7 +88,9 @@ export function loadProductsFetch() {
       }
       return new Products(productDetails);
     });
-  });
+  }).catch(error => {
+    console.error('Error fetching products:', error);
+  }); // How to handle errors 
 
   return promise;
 }
@@ -111,6 +113,10 @@ export function loadProducts(fun) {
 
     fun();
   });
+
+  xhr.addEventListener('error', (error) => {
+    console.log('Network error trying to load products');
+  }); // How to handle errors
 
   xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
