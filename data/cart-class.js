@@ -112,13 +112,23 @@ class Cart {
   
 }
 
-export function loadCart(fun) {
+export async function loadCartFetch (params) {
+  const promise = await fetch('https://supersimplebackend.dev/cart')
+    .then((response) => response.text())
+    .then((data) => {
+      console.log(data);
+    });  
+  
+  return promise;
+}
+
+export async function loadCart(fun) {
   const xhr = new XMLHttpRequest();
 
   xhr.addEventListener('load', () => { 
     console.log(xhr.response);
 
-    fun();
+    //fun();
   });
 
   xhr.open('GET', 'https://supersimplebackend.dev/cart');

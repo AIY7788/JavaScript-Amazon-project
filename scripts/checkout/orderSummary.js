@@ -177,6 +177,7 @@ export function renderOrderSummary() {
     .forEach((option) => {
       option.addEventListener('click', () => {
         const { productId, deliveryOptionId } = option.dataset;
+        console.log(productId)
         cart.updateDelivery(productId, deliveryOptionId);
         renderOrderSummary();
         renderPaymentSummary();

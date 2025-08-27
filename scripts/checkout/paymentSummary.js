@@ -69,21 +69,28 @@ export function renderPaymentSummary() {
     .innerHTML = paymentSummaryHTML;
   
   document.querySelector('.js-place-order-button')
-    .addEventListener('click',async () => {
-      const response = await fetch('https://supersimplebackend.dev/orders', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          cart: cart.cartItems
+    .addEventListener('click', async () => {
+      if (cart.updateCartQuantityAll() === 0) {
+        document.querySelector('.js-place-order-button')
+          .innerHTML = 'Cart is empty'
+        return;
+      } else {
+        const response = await fetch('https://supersimplebackend.dev/orders', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            cart: cart.cartItems
+          })
         })
-      })
 
-      const orders = await response.json();
+        const orders = await response.json();
+
+        addOrder(orders);
+
+        window.location.href = 'orders.html';
+      }
       
-      addOrder(orders);
-
-      window.location.href = 'orders.html';
     });
 }

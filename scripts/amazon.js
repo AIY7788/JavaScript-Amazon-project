@@ -1,5 +1,5 @@
 import { cart } from '../data/cart-class.js';
-import { products, loadProductsFetch } from '../data/products.js';
+import { products, loadProductsFetch} from '../data/products.js';
 
 async function loadPage() {
   await loadProductsFetch();
@@ -16,8 +16,23 @@ function renderProductsGrid() {
       .innerHTML = cart.updateCartQuantityAll();
   }
 
+  const url = new URL(window.location.href);
+  const searchParams = url.searchParams.get('search');
+
+  let filteredProducts = products;
+
+  if (searchParams) {
+    const search = searchParams.toLowerCase()
+    filteredProducts = products.filter((product) => {
+      const name = product.name;
+      const nameLowerCase = name.toLowerCase();
+      return nameLowerCase.includes(search) || product.keywords.includes(search);
+    });
+  }
+
+
   let productHTML = '';
-  products.forEach(product => {
+  filteredProducts.forEach(product => {
     productHTML += `
       <div class="product-container">
         <div class="product-image-container">
@@ -101,4 +116,18 @@ function renderProductsGrid() {
     })
     
   });
+
+  document.querySelector('.js-search-button')
+    .addEventListener('click', () => {
+      const inputSearch = document.querySelector('.js-search-bar').value;
+      window.location.href = `amazon.html?search=${inputSearch}`;
+    })
+
+  document.querySelector('.js-search-bar')
+    .addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const inputSearch = document.querySelector('.js-search-bar').value;
+        window.location.href = `amazon.html?search=${inputSearch}`;
+      }
+    })
 }
